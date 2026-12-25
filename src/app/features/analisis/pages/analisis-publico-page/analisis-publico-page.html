@@ -1,0 +1,127 @@
+<!-- frontend/src/app/features/analisis/pages/analisis-publico-page/analisis-publico-page.html -->
+<div class="contenedor">
+
+  <h1>Análisis de Radiografías</h1>
+  <p class="subtitulo">
+    Sube una radiografía de tórax para analizar posibles signos de neumonía.
+    Nuestra IA te proporcionará un diagnóstico preliminar.
+  </p>
+
+  <!-- Banner informativo -->
+  <mat-card *ngIf="!autenticado" class="banner-info">
+    <mat-icon color="primary">info</mat-icon>
+
+    <span>
+      ¿Deseas guardar tu historial de análisis?
+      Inicia sesión o regístrate para acceder desde cualquier dispositivo.
+    </span>
+
+    <span class="spacer"></span>
+
+    <button mat-button color="primary" (click)="irLogin()">
+      <mat-icon>login</mat-icon>
+      Iniciar Sesión
+    </button>
+  </mat-card>
+
+  <div class="grid">
+
+    <!-- SUBIR IMAGEN -->
+    <mat-card class="upload-card">
+
+      <h3>Subir Imagen</h3>
+
+      <input
+        type="file"
+        hidden
+        #fileInput
+        accept="image/jpeg,image/png"
+        (change)="seleccionarImagen($event)"
+      />
+
+      <button
+        mat-outlined-button
+        color="primary"
+        class="full-width"
+        (click)="fileInput.click()"
+      >
+        <mat-icon>cloud_upload</mat-icon>
+        Seleccionar Radiografía
+      </button>
+
+      <mat-error *ngIf="errorValidacion">
+        {{ errorValidacion }}
+      </mat-error>
+
+      <div class="preview-container" *ngIf="imagenPreview">
+        <span>Vista previa:</span>
+
+        <img
+          [src]="imagenPreview"
+          class="preview"
+        />
+
+        <small>Archivo: {{ imagen?.name }}</small>
+      </div>
+
+      <div class="acciones">
+        <button
+          mat-raised-button
+          color="primary"
+          [disabled]="cargando || !imagen"
+          class="full-width"
+          (click)="enviarAnalisis()"
+        >
+          Analizar Imagen
+        </button>
+
+        <button
+          mat-button
+          color="primary"
+          [disabled]="cargando"
+          (click)="reiniciar()"
+        >
+          <mat-icon>restart_alt</mat-icon>
+          Reiniciar
+        </button>
+      </div>
+
+    </mat-card>
+
+    <!-- RESULTADOS -->
+    <mat-card class="result-card">
+
+      <h3>Resultados</h3>
+
+      <div *ngIf="cargando" class="loading">
+        <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+        <p>Procesando imagen...</p>
+        <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+      </div>
+
+      <div *ngIf="resultado && !resultado.error">
+
+        <mat-chip
+          [color]="resultado.diagnostico === 'NORMAL' ? 'primary' : 'warn'"
+        >
+          Diagnóstico: {{ resultado.diagnostico }}
+        </mat-chip>
+
+        <p class="confianza">
+          Confianza: {{ resultado.confianza }}%
+        </p>
+
+      </div>
+
+      <mat-error *ngIf="resultado?.error">
+        {{ resultado?.error }}
+      </mat-error>
+
+      <div *ngIf="!resultado && !cargando" class="placeholder">
+        Los resultados aparecerán aquí después del análisis.
+      </div>
+
+    </mat-card>
+
+  </div>
+</div>

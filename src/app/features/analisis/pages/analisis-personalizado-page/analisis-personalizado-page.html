@@ -1,0 +1,66 @@
+<!--frontend/src/app/features/analisis/pages/analisis-personalizado-page/analisis-personalizado-page.html-->
+
+<div class="contenedor">
+
+  <h1>Análisis Personalizado</h1>
+  <p class="subtitulo">
+    Análisis de radiografías con evaluación basada en tu perfil de salud
+  </p>
+
+  <mat-card>
+    <mat-card-title>Subir Radiografía</mat-card-title>
+
+    <input type="file"
+           hidden
+           #fileInput
+           accept="image/jpeg,image/png"
+           (change)="seleccionarImagen($event)">
+
+    <button mat-raised-button color="primary" (click)="fileInput.click()">
+      Seleccionar Imagen
+    </button>
+
+    <mat-error *ngIf="errorValidacion">
+      {{ errorValidacion }}
+    </mat-error>
+
+    <img *ngIf="imagenPreview"
+         [src]="imagenPreview"
+         class="preview">
+
+    <button mat-raised-button
+            color="accent"
+            [disabled]="cargando || !imagen"
+            (click)="enviarAnalisis()">
+      {{ cargando ? 'Analizando...' : 'Analizar Imagen' }}
+    </button>
+
+    <button mat-button (click)="reiniciar()">Reiniciar</button>
+  </mat-card>
+
+  <mat-card *ngIf="resultado && !resultado.error">
+    <mat-card-title>Resultado</mat-card-title>
+
+    <mat-chip color="primary">
+      Diagnóstico: {{ resultado.diagnostico }}
+    </mat-chip>
+
+    <p>Confianza: {{ resultado.confianza }}%</p>
+
+    <mat-chip *ngIf="resultado.vulnerabilidad"
+              [color]="colorVulnerabilidad(resultado.vulnerabilidad.nivel)">
+      Vulnerabilidad: {{ resultado.vulnerabilidad.nivel }}
+    </mat-chip>
+
+<p *ngIf="resultado?.data?.detalles_analisis as detalles">
+  {{ detalles }}
+</p>
+
+
+  </mat-card>
+
+<mat-error *ngIf="resultado?.error">
+  {{ resultado?.error }}
+</mat-error>
+
+</div>

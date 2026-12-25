@@ -1,0 +1,356 @@
+/* frontend/src/app/features/analisis/pages/analisis-publico-page/analisis-publico-page.css */
+
+.contenedor {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+.titulo {
+  font-size: 2rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.subtitulo {
+  color: #9ca3af;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+}
+
+.banner {
+  background-color: #1e3a5f;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.banner-content {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.banner mat-icon {
+  color: #60a5fa;
+}
+
+.banner-text {
+  color: #e5e7eb;
+  font-size: 0.95rem;
+}
+
+.banner button {
+  background-color: transparent;
+  color: #60a5fa;
+  border: 1px solid #2563eb;
+  padding: 0.5rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.banner button:hover {
+  background-color: #1e40af;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background-color: #2d2d2d;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  color: #f3f4f6;
+}
+
+.upload-area {
+  border: 2px dashed #4b5563;
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: center;
+  background-color: #1f1f1f;
+  margin-bottom: 1rem;
+  transition: all 0.3s;
+}
+
+.upload-area:hover {
+  border-color: #2563eb;
+  background-color: #252525;
+}
+
+.upload-button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 0.75rem 2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s;
+}
+
+.upload-button:hover:not(:disabled) {
+  background-color: #1e40af;
+}
+
+.upload-button mat-icon {
+  font-size: 20px;
+}
+
+.preview-container {
+  margin: 1.5rem 0;
+  position: relative;
+}
+
+.preview {
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  border-radius: 6px;
+  background-color: #000;
+}
+
+.archivo-info {
+  color: #9ca3af;
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background-color: #1f1f1f;
+  border-radius: 4px;
+}
+
+.acciones {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.btn-analizar {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 0.75rem 2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  flex: 1;
+  transition: all 0.2s;
+}
+
+.btn-analizar:hover:not(:disabled) {
+  background-color: #1e40af;
+}
+
+.btn-analizar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-reiniciar {
+  background-color: transparent;
+  color: #60a5fa;
+  border: 1px solid #4b5563;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s;
+}
+
+.btn-reiniciar:hover:not(:disabled) {
+  border-color: #2563eb;
+  background-color: #1f1f1f;
+}
+
+.btn-reiniciar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.loading {
+  text-align: center;
+  padding: 2rem;
+  color: #9ca3af;
+}
+
+.loading mat-progress-spinner {
+  margin: 0 auto 1rem;
+}
+
+.resultado-diagnostico {
+  background-color: #4c1d1d;
+  border: 1px solid #7f1d1d;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.resultado-diagnostico.normal {
+  background-color: #1e3a1e;
+  border-color: #2d5f2d;
+}
+
+.diagnostico-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.diagnostico-header mat-icon {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+}
+
+.diagnostico-header.neumonia mat-icon {
+  color: #ef4444;
+}
+
+.diagnostico-header.normal mat-icon {
+  color: #22c55e;
+}
+
+.diagnostico-titulo {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #f3f4f6;
+}
+
+.confianza {
+  color: #d1d5db;
+  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
+}
+
+.confianza-info {
+  background-color: rgba(0, 0, 0, 0.3);
+  border-left: 3px solid #3b82f6;
+  padding: 0.75rem;
+  border-radius: 4px;
+  display: flex;
+  align-items: start;
+  gap: 0.5rem;
+}
+
+.confianza-info mat-icon {
+  color: #60a5fa;
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+}
+
+.confianza-info-text {
+  font-size: 0.875rem;
+  color: #d1d5db;
+  line-height: 1.5;
+}
+
+.probabilidades-seccion {
+  margin: 1.5rem 0;
+}
+
+.probabilidades-titulo {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #f3f4f6;
+  margin-bottom: 1rem;
+}
+
+.probabilidades-badges {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.badge-normal {
+  background-color: #1e3a1e;
+  color: #4ade80;
+  border: 1px solid #2d5f2d;
+}
+
+.badge-neumonia {
+  background-color: #4c1d1d;
+  color: #f87171;
+  border: 1px solid #7f1d1d;
+}
+
+.mensaje-info {
+  background-color: #1e3a5f;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: start;
+  gap: 0.75rem;
+}
+
+.mensaje-info mat-icon {
+  color: #60a5fa;
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+}
+
+.mensaje-info-text {
+  color: #e5e7eb;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.placeholder {
+  text-align: center;
+  color: #6b7280;
+  padding: 3rem 1rem;
+  font-size: 0.95rem;
+}
+
+.error-mensaje {
+  background-color: #4c1d1d;
+  border: 1px solid #7f1d1d;
+  border-radius: 8px;
+  padding: 1rem;
+  color: #f87171;
+  margin: 1rem 0;
+}

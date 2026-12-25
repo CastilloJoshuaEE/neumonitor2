@@ -1,0 +1,69 @@
+<div class="aviso-container" [ngClass]="estado">
+  <!-- Pantalla de verificación / carga -->
+  <div *ngIf="mostrarCargando" class="verificando-overlay">
+    <mat-spinner diameter="60"></mat-spinner>
+    <h2 *ngIf="estado === 'verificando'">Verificando estado del sistema...</h2>
+    <h2 *ngIf="estado === 'saludable'" class="saludable-text">
+      <mat-icon>check_circle</mat-icon>
+      Sistema saludable
+    </h2>
+    <p class="subtexto">Por favor, espere un momento.</p>
+  </div>
+
+  <!-- Contenido principal del aviso -->
+  <ng-container *ngIf="!mostrarCargando">
+    <div class="aviso-header">
+      <mat-icon class="icono-advertencia">warning</mat-icon>
+      <h1>AVISO IMPORTANTE</h1>
+    </div>
+
+    <div class="aviso-body">
+      <p>
+        <strong>Esta herramienta es de carácter exclusivamente académico y experimental.</strong>
+        No sustituye, bajo ninguna circunstancia, la evaluación, interpretación o diagnóstico
+        realizado por un médico especialista en radiología.
+      </p>
+      <p>
+        Los resultados generados por el sistema pueden presentar errores o fallas en la
+        detección de neumonía, incluyendo <strong>falsos positivos y falsos negativos</strong>.
+        Por lo tanto, no deben utilizarse como fundamento para tomar decisiones médicas ni
+        iniciar tratamientos.
+      </p>
+      <p>
+        Ante cualquier sospecha de neumonía, <strong>consulte a un profesional de la salud
+        debidamente calificado</strong>.
+      </p>
+    </div>
+
+    <!-- Estado no saludable -->
+    <div *ngIf="estado === 'no_saludable'" class="error-box">
+      <mat-icon>error</mat-icon>
+      <div>
+        <strong>Sistema no disponible</strong>
+        <p>{{ mensajeError }}</p>
+      </div>
+    </div>
+
+    <div class="aviso-footer">
+      <button
+        mat-raised-button
+        color="primary"
+        (click)="aceptar()"
+        [disabled]="estado === 'no_saludable' && false"
+      >
+        <mat-icon>check</mat-icon>
+        Aceptar
+      </button>
+
+      <button
+        *ngIf="estado === 'no_saludable'"
+        mat-stroked-button
+        color="accent"
+        (click)="reintentar()"
+      >
+        <mat-icon>refresh</mat-icon>
+        Reintentar
+      </button>
+    </div>
+  </ng-container>
+</div>

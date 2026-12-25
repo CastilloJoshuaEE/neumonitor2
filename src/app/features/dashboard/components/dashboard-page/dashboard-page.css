@@ -1,0 +1,130 @@
+/*frontend/src/app/features/dashboard/components/dashboard-page/dashboard-page.css */
+.dashboard-container {
+  padding: 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+
+/* ===============================
+   ESTADO DEL SISTEMA
+   =============================== */
+.estado-card {
+  margin-bottom: 32px;
+}
+
+.estado-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.estado-header h3 {
+  margin: 0;
+  font-weight: 500;
+}
+
+.estado-header p {
+  margin: 4px 0 0;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+/* ===============================
+   ESTADÍSTICAS
+   =============================== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.stats-grid mat-card {
+  padding: 24px;
+}
+
+.stats-grid p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.stats-grid h2 {
+  margin: 12px 0 0;
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--mat-sys-on-surface);
+}
+
+/* Estados sutiles (como en la imagen) */
+.stats-grid .success {
+  color: var(--mat-sys-primary);
+}
+
+.stats-grid .error {
+  color: var(--mat-sys-error);
+}
+
+/* ===============================
+   ACCIONES + ÚLTIMO ANÁLISIS
+   =============================== */
+.acciones-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.acciones-grid mat-card {
+  padding: 24px;
+}
+
+.acciones-grid h3 {
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+/* Botones */
+.acciones-grid button {
+  width: 100%;
+  height: 48px;
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+
+/* ===============================
+   ERROR
+   =============================== */
+.error-card {
+  background-color: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+/* ===============================
+   RESPONSIVE
+   =============================== */
+@media (max-width: 1024px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .acciones-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-container {
+    padding: 16px;
+  }
+}

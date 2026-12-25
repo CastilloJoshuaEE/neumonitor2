@@ -1,0 +1,23 @@
+<!-- Vista de solo lectura del perfil -->
+<main class="perfil">
+  <h1>Mi perfil</h1>
+
+  <p *ngIf="aviso" class="aviso" role="status">{{ aviso }}</p>
+
+  <mat-card *ngIf="perfil">
+    <dl>
+      <dt>Nombre completo</dt>
+      <dd>{{ perfil.nombre_completo || 'Sin registrar' }}</dd>
+      <dt>Correo electrónico</dt>
+      <dd>{{ perfil.email || 'Sin registrar' }}</dd>
+      <dt>Teléfono</dt>
+      <dd>{{ perfil.telefono || 'Sin registrar' }}</dd>
+      <dt>Dirección</dt>
+      <dd>{{ perfil.direccion || 'Sin registrar' }}</dd>
+    </dl>
+    <a mat-flat-button routerLink="/perfil/editar">
+      <mat-icon>edit</mat-icon>
+      Editar perfil
+    </a>
+  </mat-card>
+</main>

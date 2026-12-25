@@ -1,0 +1,39 @@
+//frontend/src/tema.scss
+@use '@angular/material' as mat;
+
+/* ===============================
+   Angular Material 3 (v20)
+   =============================== */
+
+/* Tema claro */
+$light-theme: mat.define-theme((
+  color: (
+    theme-type: light,
+    primary: mat.$cyan-palette,
+    use-system-variables: false,
+  ),
+  typography: (
+    brand-family: 'Roboto, Helvetica, Arial, sans-serif',
+    plain-family: 'Roboto, Helvetica, Arial, sans-serif',
+  ),
+  density: (
+    scale: 0
+  )
+));
+
+/* Tema oscuro */
+$dark-theme: mat.define-theme((
+  color: (
+    theme-type: dark,
+    primary: mat.$cyan-palette,
+    use-system-variables: false,
+    
+  ),
+  typography: (
+    brand-family: 'Roboto, Helvetica, Arial, sans-serif',
+    plain-family: 'Roboto, Helvetica, Arial, sans-serif',
+  ),
+  density: (
+    scale: 0
+  )
+));

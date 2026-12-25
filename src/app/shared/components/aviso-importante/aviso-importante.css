@@ -1,0 +1,165 @@
+.aviso-container {
+  padding: 24px 32px;
+  max-width: 640px;
+  min-width: 320px;
+  font-family: 'Roboto', sans-serif;
+}
+
+/* ---------- Overlay de verificación ---------- */
+.verificando-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  text-align: center;
+  gap: 16px;
+}
+
+.verificando-overlay h2 {
+  margin: 0;
+  font-weight: 500;
+  font-size: 1.1rem;
+  color: var(--mat-sys-on-surface, #333);
+}
+
+.subtexto {
+  color: var(--mat-sys-on-surface-variant, #666);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.saludable-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #2e7d32;
+}
+
+.saludable-text mat-icon {
+  color: #2e7d32;
+}
+
+/* ---------- Header ---------- */
+.aviso-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.aviso-header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #d32f2f;
+  letter-spacing: 0.5px;
+}
+
+.icono-advertencia {
+  color: #d32f2f;
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+}
+
+/* ---------- Body ---------- */
+.aviso-body {
+  color: var(--mat-sys-on-surface, #333);
+  line-height: 1.6;
+  font-size: 0.95rem;
+  margin-bottom: 16px;
+}
+
+.aviso-body p {
+  margin: 0 0 12px 0;
+}
+
+.aviso-body strong {
+  color: var(--mat-sys-on-surface, #000);
+}
+
+/* ---------- Error box ---------- */
+.error-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background-color: #ffebee;
+  border-left: 4px solid #d32f2f;
+  padding: 12px 16px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  color: #b71c1c;
+}
+
+.error-box mat-icon {
+  color: #d32f2f;
+  flex-shrink: 0;
+}
+
+.error-box strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.error-box p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* ---------- Footer ---------- */
+.aviso-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.aviso-footer button {
+  min-width: 120px;
+}
+
+/* ---------- Tema oscuro ---------- */
+:host-context(body.dark-theme) .aviso-container {
+  color: #e0e0e0;
+}
+
+:host-context(body.dark-theme) .aviso-body {
+  color: #e0e0e0;
+}
+
+:host-context(body.dark-theme) .aviso-body strong {
+  color: #ffffff;
+}
+
+:host-context(body.dark-theme) .error-box {
+  background-color: #3e1f1f;
+  color: #ffcdd2;
+}
+
+:host-context(body.dark-theme) .verificando-overlay h2 {
+  color: #e0e0e0;
+}
+
+:host-context(body.dark-theme) .subtexto {
+  color: #b0b0b0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 480px) {
+  .aviso-container {
+    padding: 16px 20px;
+  }
+
+  .aviso-header h1 {
+    font-size: 1.2rem;
+  }
+
+  .aviso-footer {
+    flex-direction: column;
+  }
+
+  .aviso-footer button {
+    width: 100%;
+  }
+}

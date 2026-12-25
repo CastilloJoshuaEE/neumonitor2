@@ -1,0 +1,196 @@
+/* frontend/src/app/shared/components/barra-navegacion/barra-navegacion.css */
+/* =========================================
+   TOOLBAR PRINCIPAL
+   ========================================= */
+mat-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: 64px;
+  padding: 0 16px;
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.titulo {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  margin-left: 8px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+/* Botón de tema */
+::ng-deep mat-toolbar button[mat-icon-button] {
+  margin: 0 4px;
+}
+
+/* =========================================
+   USUARIO
+   ========================================= */
+.nombre-usuario {
+  margin-right: 12px;
+  font-size: 14px;
+  font-weight: 400;
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .nombre-usuario {
+    display: inline-block;
+  }
+}
+
+/* Avatar */
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e91e63 0%, #d32f2f 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  margin-left: 8px;
+  transition: transform 0.2s;
+}
+
+.user-avatar:hover {
+  transform: scale(1.05);
+}
+
+/* =========================================
+   MENÚ (MAT-MENU)
+   ========================================= */
+::ng-deep .mat-mdc-menu-panel {
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+}
+
+::ng-deep .mat-mdc-menu-content {
+  padding: 8px 0;
+}
+
+::ng-deep .mat-mdc-menu-item {
+  min-height: 48px;
+}
+
+::ng-deep .mat-mdc-menu-item mat-icon {
+  margin-right: 12px;
+}
+
+/* =========================================
+   SIDENAV CONTAINER (CLAVE)
+   ========================================= */
+mat-sidenav-container {
+  position: fixed;
+  top: 64px;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  pointer-events: none;
+  background-color: transparent; /* 🔑 EVITA TAPAR PANTALLAS */
+}
+
+/* =========================================
+   SIDENAV
+   ========================================= */
+mat-sidenav {
+  width: 280px;
+  pointer-events: auto;
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+}
+
+/* =========================================
+   LISTA DE NAVEGACIÓN
+   ========================================= */
+mat-nav-list {
+  padding-top: 8px;
+}
+
+mat-nav-list a {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--mat-sys-on-surface);
+  transition: background-color 0.2s;
+}
+
+mat-nav-list a mat-icon {
+  margin-right: 20px;
+  opacity: 0.7;
+}
+
+mat-nav-list a span {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Hover seguro */
+mat-nav-list a:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+body.dark-theme mat-nav-list a:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Activo */
+mat-nav-list a.activo {
+  background-color: rgba(25, 118, 210, 0.12);
+  color: var(--mat-sys-primary);
+}
+
+mat-nav-list a.activo mat-icon {
+  color: var(--mat-sys-primary);
+}
+
+/* =========================================
+   BACKDROP DE CARGA
+   ========================================= */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 600px) {
+  mat-toolbar {
+    padding: 0 8px;
+    height: 56px;
+  }
+
+  .titulo {
+    font-size: 18px;
+  }
+
+  mat-sidenav {
+    width: 260px;
+  }
+
+  .user-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+}

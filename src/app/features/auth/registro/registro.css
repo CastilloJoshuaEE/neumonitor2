@@ -1,0 +1,340 @@
+/*frontend/src/app/features/auth/registro/registro.css*/
+
+.registro-card {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 32px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.titulo {
+  text-align: center;
+  margin-bottom: 8px;
+  font-weight: 500;
+  font-size: 32px;
+  color: #1a1a1a;
+}
+
+.subtitulo {
+  text-align: center;
+  margin-bottom: 32px;
+  color: #666;
+  font-size: 14px;
+}
+
+/* Estilos del stepper */
+::ng-deep .mat-stepper-horizontal {
+  margin-bottom: 24px;
+}
+
+::ng-deep .mat-step-header .mat-step-icon {
+  background-color: #1976d2;
+}
+
+::ng-deep .mat-step-header .mat-step-icon-selected {
+  background-color: #1976d2;
+}
+
+::ng-deep .mat-step-header .mat-step-icon-state-done {
+  background-color: #1976d2;
+}
+
+/* Contenido de los pasos */
+.step-content {
+  padding: 24px 0;
+}
+
+.step-title {
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 16px;
+  color: #1a1a1a;
+}
+
+.step-description {
+  color: #666;
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+
+/* Campos de formulario */
+mat-form-field {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* Radio groups */
+.radio-section {
+  margin-bottom: 24px;
+}
+
+.radio-section-title {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  color: #1a1a1a;
+}
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+mat-radio-button {
+  margin-bottom: 8px;
+}
+
+::ng-deep .mat-radio-label {
+  white-space: normal;
+  line-height: 1.5;
+}
+
+/* Checkbox groups */
+.checkbox-group {
+  margin: 20px 0;
+}
+
+.checkbox-group mat-checkbox {
+  display: block;
+  margin-bottom: 12px;
+}
+
+::ng-deep .mat-checkbox-label {
+  white-space: normal;
+  line-height: 1.5;
+}
+
+/* Nota informativa */
+.info-note {
+  background-color: #e3f2fd;
+  border-left: 4px solid #2196f3;
+  padding: 12px 16px;
+  margin: 16px 0;
+  border-radius: 4px;
+}
+
+.info-note mat-icon {
+  vertical-align: middle;
+  margin-right: 8px;
+  color: #2196f3;
+}
+
+.info-note-text {
+  display: inline;
+  color: #1565c0;
+  font-size: 14px;
+}
+
+/* Evaluación de vulnerabilidad */
+.vulnerability-card {
+  background-color: #fff3e0;
+  border: 1px solid #ffb74d;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 24px 0;
+}
+
+.vulnerability-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.vulnerability-header mat-icon {
+  color: #f57c00;
+}
+
+.vulnerability-title {
+  font-weight: 500;
+  color: #e65100;
+}
+
+.vulnerability-badges {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.badge {
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.badge-nivel {
+  background-color: #4caf50;
+  color: white;
+}
+
+.badge-prioridad {
+  background-color: #fff;
+  border: 1px solid #ffb74d;
+  color: #f57c00;
+}
+
+.vulnerability-factores {
+  font-size: 14px;
+  color: #666;
+}
+
+/* Nota final */
+.final-note {
+  background-color: #e8f5e9;
+  border-left: 4px solid #4caf50;
+  padding: 12px 16px;
+  margin: 16px 0;
+  border-radius: 4px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.final-note mat-icon {
+  color: #4caf50;
+  flex-shrink: 0;
+}
+
+.final-note-text {
+  color: #2e7d32;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Botones de navegación */
+.step-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 32px;
+  gap: 16px;
+}
+
+.step-actions button {
+  min-width: 120px;
+}
+
+/* Enlace de inicio de sesión */
+.login-link {
+  text-align: center;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.login-link-text {
+  color: #666;
+  font-size: 14px;
+  margin-right: 4px;
+}
+
+.login-link a {
+  color: #1976d2;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+/* Tema oscuro */
+body.dark-theme .registro-card {
+  background-color: #1e1e1e;
+  color: #ffffff;
+}
+
+body.dark-theme .titulo {
+  color: #ffffff;
+}
+
+body.dark-theme .subtitulo,
+body.dark-theme .step-description,
+body.dark-theme .login-link-text {
+  color: #b0b0b0;
+}
+
+body.dark-theme .step-title,
+body.dark-theme .radio-section-title {
+  color: #ffffff;
+}
+
+body.dark-theme .info-note {
+  background-color: rgba(33, 150, 243, 0.1);
+  border-left-color: #2196f3;
+}
+
+body.dark-theme .info-note-text {
+  color: #64b5f6;
+}
+
+body.dark-theme .vulnerability-card {
+  background-color: rgba(255, 152, 0, 0.1);
+  border-color: #ffb74d;
+}
+
+body.dark-theme .vulnerability-title {
+  color: #ffb74d;
+}
+
+body.dark-theme .vulnerability-factores {
+  color: #b0b0b0;
+}
+
+body.dark-theme .final-note {
+  background-color: rgba(76, 175, 80, 0.1);
+  border-left-color: #4caf50;
+}
+
+body.dark-theme .final-note-text {
+  color: #81c784;
+}
+
+body.dark-theme .login-link {
+  border-top-color: #333;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .registro-card {
+    padding: 24px 16px;
+    margin: 20px;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  
+  .step-actions {
+    flex-direction: column;
+  }
+  
+  .step-actions button {
+    width: 100%;
+  }
+  
+  .vulnerability-badges {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .titulo {
+    font-size: 24px;
+  }
+  
+  .registro-card {
+    margin: 10px;
+    padding: 16px;
+  }
+}

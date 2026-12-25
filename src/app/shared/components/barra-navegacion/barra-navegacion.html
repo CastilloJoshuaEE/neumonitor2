@@ -1,0 +1,83 @@
+<!-- frontend/src/app/shared/components/barra-navegacion/barra-navegacion.html -->
+<mat-toolbar color="primary">
+  <button mat-icon-button (click)="alternarMenu()" aria-label="Menú">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <span class="titulo">Neumonitor</span>
+
+  <span class="spacer"></span>
+
+  <!-- Botón de tema -->
+  <button 
+    mat-icon-button 
+    (click)="alternarTema()" 
+    [attr.aria-label]="themeService.currentTheme ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'"
+  >
+    <mat-icon>{{ themeService.currentTheme ? 'light_mode' : 'dark_mode' }}</mat-icon>
+  </button>
+
+  <!-- Usuario autenticado -->
+  <ng-container *ngIf="usuarioAutenticado; else invitado">
+    <!-- Nombre de usuario (visible en desktop) -->
+    <span class="nombre-usuario">
+      {{ personaData?.nombre_completo || 'Usuario' }}
+    </span>
+
+    <!-- Avatar del usuario -->
+    <div class="user-avatar" [matMenuTriggerFor]="menuUsuario">
+      {{ obtenerIniciales(personaData?.nombre_completo) }}
+    </div>
+
+    <!-- Botón de Análisis Personalizado -->
+    <button mat-raised-button color="accent" routerLink="/personalizado" class="btn-analisis">
+      <mat-icon>medical_services</mat-icon>
+      <span>Análisis Personalizado</span>
+    </button>
+
+    <!-- Menú del usuario -->
+    <mat-menu #menuUsuario="matMenu">
+      <!-- Accesos al perfil -->
+      <a mat-menu-item routerLink="/perfil">
+        <mat-icon>person</mat-icon>
+        <span>Ver perfil</span>
+      </a>
+      <a mat-menu-item routerLink="/perfil/editar">
+        <mat-icon>edit</mat-icon>
+        <span>Editar perfil</span>
+      </a>
+      <button mat-menu-item (click)="manejarLogout()">
+        <mat-icon>logout</mat-icon>
+        <span>Cerrar Sesión</span>
+      </button>
+    </mat-menu>
+  </ng-container>
+
+  <!-- Usuario invitado -->
+  <ng-template #invitado>
+    <button mat-button (click)="navegar('/login')">Iniciar Sesión</button>
+    <button mat-raised-button color="accent" (click)="navegar('/registro')">
+      Registrarse
+    </button>
+  </ng-template>
+</mat-toolbar>
+
+<!-- Menú lateral -->
+<mat-sidenav-container>
+  <mat-sidenav mode="over" [opened]="menuAbierto" (closed)="menuAbierto = false">
+    <mat-nav-list>
+      <a mat-list-item
+         *ngFor="let enlace of enlacesVisibles"
+         (click)="navegar(enlace.ruta)"
+         [class.activo]="rutaActual === enlace.ruta">
+        <mat-icon>{{ enlace.icono }}</mat-icon>
+        <span>{{ enlace.texto }}</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+</mat-sidenav-container>
+
+<!-- Backdrop de carga -->
+<div *ngIf="cargando" class="backdrop">
+  <mat-spinner diameter="50"></mat-spinner>
+</div>

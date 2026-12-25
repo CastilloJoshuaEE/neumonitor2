@@ -1,0 +1,35 @@
+<!-- Formulario de edición del perfil -->
+<main class="perfil">
+  <h1>Editar perfil</h1>
+
+  <mat-card>
+    <p *ngIf="error" class="error-message" role="alert">{{ error }}</p>
+
+    <form [formGroup]="formulario" (ngSubmit)="guardar()">
+      <mat-form-field appearance="outline">
+        <mat-label>Nombre completo</mat-label>
+        <input matInput formControlName="nombre_completo" autocomplete="name">
+        <mat-error>Escribe al menos 3 caracteres</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Teléfono</mat-label>
+        <input matInput type="tel" formControlName="telefono" autocomplete="tel">
+        <mat-error>Usa de 7 a 15 dígitos</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Dirección</mat-label>
+        <input matInput formControlName="direccion" autocomplete="street-address">
+        <mat-error>Máximo 150 caracteres</mat-error>
+      </mat-form-field>
+
+      <div class="botones">
+        <a mat-button routerLink="/perfil">Cancelar</a>
+        <button mat-flat-button type="submit" [disabled]="guardando">
+          {{ guardando ? 'Guardando...' : 'Guardar cambios' }}
+        </button>
+      </div>
+    </form>
+  </mat-card>
+</main>

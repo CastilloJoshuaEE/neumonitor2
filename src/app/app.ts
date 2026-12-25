@@ -1,12 +1,27 @@
-import { Component, signal } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { BarraNavegacion } from './shared/components/barra-navegacion/barra-navegacion';
+import { AvisoImportanteService } from './core/services/aviso-importante';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [RouterOutlet, BarraNavegacion],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrls: ['./app.css']
 })
-export class App {
-  protected readonly title = signal('frontend');
+export class App implements OnInit {
+  title = 'Neumonitor';
+
+  constructor(private avisoService: AvisoImportanteService) {}
+
+  ngOnInit(): void {
+    // Limpia flags antiguos que hayan quedado de versiones previas
+    // (para que el aviso se vuelva a mostrar en navegadores que ya lo aceptaron)
+    this.avisoService.limpiarFlagsAntiguos();
+
+    // Muestra el aviso SIEMPRE al inicio.
+    // Solo se cerrará cuando /salud confirme que el sistema está saludable.
+    this.avisoService.mostrarSiEsNecesario();
+  }
 }

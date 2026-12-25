@@ -1,0 +1,88 @@
+<div class="contenedor">
+
+  <div class="header">
+    <h1>Mi Historial de Análisis</h1>
+
+    <div class="acciones">
+      <button mat-stroked-button (click)="cargarHistorial()" [disabled]="cargando">
+        Actualizar
+      </button>
+
+      <button mat-stroked-button (click)="exportarCSV()" [disabled]="!analisis.length || cargando">
+        Exportar CSV
+      </button>
+    </div>
+  </div>
+
+  <mat-progress-bar *ngIf="cargando" mode="indeterminate"></mat-progress-bar>
+
+  <mat-card *ngIf="error" class="error">
+    <mat-card-content>
+      <p>{{ error }}</p>
+      <button mat-button (click)="cargarHistorial()">Reintentar</button>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card *ngIf="!cargando && analisis.length === 0">
+    <mat-card-content class="vacio">
+      <h3>No hay análisis en tu historial</h3>
+      <p>Realiza tu primer análisis para verlo aquí</p>
+      <button mat-raised-button color="primary" (click)="irAnalisis()">
+        Ir a Análisis
+      </button>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card *ngIf="analisis.length">
+    <mat-card-content>
+
+      <p class="contador">Mostrando {{ analisis.length }} análisis</p>
+
+      <div class="tabla-container">
+        <table mat-table [dataSource]="analisis" class="mat-elevation-z8">
+
+          <ng-container matColumnDef="imagen">
+            <th mat-header-cell *matHeaderCellDef>Imagen</th>
+            <td mat-cell *matCellDef="let item">
+              <img *ngIf="item.imagen_url; else sinImagen"
+                   [src]="item.imagen_url"
+                   class="imagen" />
+              <ng-template #sinImagen>
+                <div class="imagen-placeholder"></div>
+              </ng-template>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="fecha">
+            <th mat-header-cell *matHeaderCellDef>Fecha</th>
+            <td mat-cell *matCellDef="let item">
+              {{ formatearFecha(item.fecha) }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="diagnostico">
+            <th mat-header-cell *matHeaderCellDef>Diagnóstico</th>
+            <td mat-cell *matCellDef="let item">
+              <mat-chip [color]="obtenerColorDiagnostico(item.diagnostico)">
+                {{ item.diagnostico }}
+              </mat-chip>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="confianza">
+            <th mat-header-cell *matHeaderCellDef>Confianza</th>
+            <td mat-cell *matCellDef="let item">
+              {{ item.confianza }}%
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+        </table>
+      </div>
+
+    </mat-card-content>
+  </mat-card>
+
+</div>

@@ -1,0 +1,281 @@
+/* frontend/src/app/features/auth/login/login.css */
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background-color: #f5f5f5;
+  transition: background-color 0.3s ease;
+}
+
+.login-card {
+  max-width: 500px;
+  width: 100%;
+  padding: 40px 32px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  background-color: white;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.login-icon {
+  font-size: 48px !important;
+  height: 48px !important;
+  width: 48px !important;
+  margin-bottom: 16px;
+  color: #1976d2;
+}
+
+.login-header h1 {
+  font-size: 28px;
+  font-weight: 500;
+  margin: 16px 0 8px 0;
+  color: #1a1a1a;
+}
+
+.subtitle {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Formulario */
+mat-form-field {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.error-message {
+  background-color: #ffebee;
+  color: #c62828;
+  padding: 12px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+/* Enlace de contraseña olvidada */
+.forgot-password {
+  text-align: right;
+  margin-bottom: 24px;
+}
+
+.forgot-password a {
+  color: #1976d2;
+  text-decoration: none;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.forgot-password a:hover {
+  text-decoration: underline;
+  background-color: rgba(25, 118, 210, 0.04);
+}
+
+/* BOTÓN PRINCIPAL DE INICIAR SESIÓN */
+.login-submit-button {
+  color:#1565c0;
+  width: 100%;
+  height: 48px;
+  font-size: 16px;
+  font-weight: 500;
+  margin-top: 8px;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.login-submit-button mat-icon {
+  margin-right: 8px;
+}
+
+.login-submit-button .spinner {
+  margin-right: 8px;
+}
+
+/* Botón deshabilitado */
+.login-submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed !important;
+}
+
+/* Sección de registro */
+.register-link {
+  text-align: center;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.register-link p {
+  margin: 0 0 16px 0;
+  color: #666;
+  font-size: 14px;
+}
+
+/* BOTÓN DE REGÍSTRATE AQUÍ */
+.register-button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 24px !important;
+  border-radius: 4px !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  min-width: 160px !important;
+  transition: all 0.2s ease !important;
+}
+
+.register-button:hover {
+  background-color: rgba(25, 118, 210, 0.08) !important;
+  transform: translateY(-1px);
+}
+
+.register-button:active {
+  transform: translateY(0);
+}
+
+.register-button mat-icon {
+  font-size: 18px;
+  height: 18px;
+  width: 18px;
+}
+
+/* Nota de seguridad */
+.security-note {
+  background-color: #e3f2fd;
+  border-left: 4px solid #2196f3;
+  padding: 12px 16px;
+  margin-top: 24px;
+  border-radius: 4px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.security-note mat-icon {
+  color: #2196f3;
+  font-size: 20px;
+  height: 20px;
+  width: 20px;
+  flex-shrink: 0;
+}
+
+.security-note-text {
+  color: #1565c0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ===============================
+   TEMA OSCURO
+   =============================== */
+body.dark-theme .login-container {
+  background-color: #121212;
+}
+
+body.dark-theme .login-card {
+  background-color: #1e1e1e;
+  color: #ffffff;
+}
+
+body.dark-theme .login-header h1 {
+  color: #ffffff;
+}
+
+body.dark-theme .subtitle {
+  color: #b0b0b0;
+}
+
+body.dark-theme .register-link {
+  border-top-color: #333;
+}
+
+body.dark-theme .register-link p {
+  color: #b0b0b0;
+}
+
+body.dark-theme .error-message {
+  background-color: rgba(198, 40, 40, 0.2);
+  color: #ef5350;
+}
+
+body.dark-theme .security-note {
+  background-color: rgba(33, 150, 243, 0.1);
+  border-left-color: #2196f3;
+}
+
+body.dark-theme .security-note-text {
+  color: #64b5f6;
+}
+
+body.dark-theme .forgot-password a {
+  color: #64b5f6;
+}
+
+body.dark-theme .forgot-password a:hover {
+  background-color: rgba(100, 181, 246, 0.08);
+}
+
+body.dark-theme .register-button:hover {
+  background-color: rgba(100, 181, 246, 0.1) !important;
+}
+
+/* ===============================
+   RESPONSIVE
+   =============================== */
+@media (max-width: 600px) {
+  .login-card {
+    padding: 24px 16px;
+  }
+  
+  .login-container {
+    padding: 10px;
+  }
+  
+  .login-header h1 {
+    font-size: 24px;
+  }
+  
+  .login-submit-button {
+    height: 44px;
+    font-size: 15px;
+  }
+  
+  .register-button {
+    padding: 6px 20px !important;
+    min-width: 140px !important;
+  }
+}
+
+/* ===============================
+   ESTILOS PARA CURSOR Y ESTADOS
+   =============================== */
+.login-submit-button,
+.register-button,
+.forgot-password a {
+  cursor: pointer !important;
+}
+
+.login-submit-button:not(:disabled):hover {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.login-submit-button:not(:disabled):active {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}

@@ -1,0 +1,104 @@
+<!-- frontend/src/app/features/dashboard/components/dashboard-page/dashboard-page.html -->
+<div class="dashboard-container">
+  <h1>Mi Dashboard</h1>
+
+  <!-- Error -->
+  <div *ngIf="error" class="error-card">
+    {{ error }}
+  </div>
+
+  <!-- Estado del sistema -->
+  <mat-card class="estado-card">
+    <div class="estado-header">
+      <div>
+        <h3>Estado del Sistema</h3>
+        <p>Conexión con el servidor de IA</p>
+      </div>
+
+      <button
+        mat-raised-button
+        color="primary"
+        *ngIf="estadoServidor === true"
+        (click)="verificarSaludServidor()"
+      >
+        Conectado
+      </button>
+
+      <button
+        mat-raised-button
+        color="warn"
+        *ngIf="estadoServidor === false"
+        (click)="verificarSaludServidor()"
+      >
+        Desconectado
+      </button>
+
+      <mat-progress-bar
+        *ngIf="estadoServidor === null"
+        mode="indeterminate"
+      ></mat-progress-bar>
+    </div>
+  </mat-card>
+
+  <!-- Estadísticas -->
+  <div class="stats-grid">
+    <mat-card>
+      <p>Total de Análisis</p>
+      <h2>{{ estadisticas.totalAnalisis }}</h2>
+    </mat-card>
+
+    <mat-card>
+      <p class="success">Radiografías Normales</p>
+      <h2>{{ estadisticas.normales }}</h2>
+    </mat-card>
+
+    <mat-card>
+      <p class="error">Posibles Neumonías</p>
+      <h2>{{ estadisticas.neumonia }}</h2>
+    </mat-card>
+
+    <mat-card>
+      <p>Confianza Promedio</p>
+      <h2>{{ estadisticas.confianzaPromedio }}%</h2>
+    </mat-card>
+  </div>
+
+  <!-- Acciones -->
+  <div class="acciones-grid">
+    <mat-card>
+      <h3>Acciones Rápidas</h3>
+<button mat-raised-button color="primary" (click)="navegar('/personalizado')">
+  Nuevo Análisis
+</button>
+<button mat-stroked-button (click)="navegar('/historial')">
+  Ver Historial
+</button>
+
+    </mat-card>
+
+    <mat-card>
+      <h3>Último Análisis</h3>
+
+      <mat-progress-bar *ngIf="cargando" mode="indeterminate"></mat-progress-bar>
+
+      <div *ngIf="!cargando && estadisticas.ultimoAnalisis">
+        <p>
+          Diagnóstico:
+          <strong>{{ estadisticas.ultimoAnalisis.diagnostico }}</strong>
+        </p>
+        <p>
+          Confianza:
+          {{ estadisticas.ultimoAnalisis.confianza | number:'1.1-1' }}%
+        </p>
+        <p>
+          Fecha:
+          {{ formatearFecha(estadisticas.ultimoAnalisis.fecha) }}
+        </p>
+      </div>
+
+      <p *ngIf="!cargando && !estadisticas.ultimoAnalisis">
+        No hay análisis recientes
+      </p>
+    </mat-card>
+  </div>
+</div>

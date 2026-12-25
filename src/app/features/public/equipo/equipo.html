@@ -1,0 +1,52 @@
+<div class="contenedor">
+  <div class="encabezado">
+    <mat-icon class="icono-equipo">groups</mat-icon>
+    <h1>Equipo de desarrollo</h1>
+    <p>
+      Conoce al equipo <strong>NeumoScanners</strong> detrás de {{proyecto.nombre}} - {{proyecto.descripcion}}
+    </p>
+  </div>
+
+  <mat-card class="card-proyecto">
+    <mat-card-header>
+      <mat-card-title>{{proyecto.nombre}}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p>{{proyecto.descripcion}}</p>
+      <h3>Objetivos:</h3>
+      <ul>
+        <li *ngFor="let obj of proyecto.objetivos">
+          {{obj}}
+        </li>
+      </ul>
+      <h3>Tecnologías</h3>
+      <mat-chip-set>
+        <mat-chip *ngFor="let tech of proyecto.tecnologias" color="primary" variant="outlined">
+          {{tech}}
+        </mat-chip>
+      </mat-chip-set>
+    </mat-card-content>
+  </mat-card>
+
+  <h2 class="titulo-equipo">Nuestro equipo</h2>
+  <div class="grid-equipo">
+    <mat-card class="card-miembro" *ngFor="let miembro of miembros">
+      <div class="foto-container">
+        <img [src]="miembro.foto || 'assets/default-avatar.png'" alt="{{miembro.nombre}}"/>
+        <span class="rol-chip" [style.background]="miembro.color">
+          {{miembro.rol.split(' ')[0]}}
+        </span>
+      </div>
+      <mat-card-content>
+        <h3>{{miembro.nombre}}</h3>
+        <p class="rol">{{miembro.rol}}</p>
+        <mat-divider></mat-divider>
+        <ul>
+          <li *ngFor="let desc of miembro.descripcion">
+            {{desc}}
+          </li>
+        </ul>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
