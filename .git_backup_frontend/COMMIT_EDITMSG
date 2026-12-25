@@ -1,0 +1,15 @@
+feat(frontend): reestructura arquitectura, añade módulo de perfil y renueva tema visual
+
+- Reorganiza el frontend en arquitectura feature-based (core/, shared/, features/)
+- Añade módulo de perfil con rutas /perfil y /perfil/editar (lazy-loaded, protegidas por AuthGuard)
+- Implementa VerPerfil y EditarPerfil consumiendo /persona/perfil del backend
+- Renueva el sistema de temas (claro/oscuro) con Angular Material 3 y variables CSS
+- Integra modal de aviso importante con verificación de salud vía /salud
+- Corrige CORS y preflight OPTIONS en el backend (middleware global)
+- Corrige manejo de campos opcionales vacíos en actualización de perfil
+- Corrige respuesta 401 en lugar de 500 cuando no hay sesión válida
+- Mejora manejo de errores en Auth (extrae detail del backend)
+
+BREAKING CHANGE: la estructura de carpetas del frontend cambió de
+a src/app/{core,shared,features}/.
+ el frontend migró de Next.js (React) a Angular
