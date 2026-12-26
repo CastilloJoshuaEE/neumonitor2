@@ -189,7 +189,7 @@ npm install
 Iniciar el frontend:
 
 ```bash
-npm run dev
+ng serve
 ```
 
 # Modelo de Detección de Neumonía con MobileNetV2

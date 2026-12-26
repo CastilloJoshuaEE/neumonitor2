@@ -1,31 +1,41 @@
-<!--/*frontend/src/app/features/auth/registro/registro.html*/-->
+<!-- frontend/src/app/features/auth/registro/registro.html -->
 <mat-card class="registro-card">
   <h2 class="titulo">Crear Cuenta</h2>
   <p class="subtitulo">Regístrate para acceder al sistema de detección de neumonía</p>
 
-  <mat-stepper linear [selectedIndex]="pasoActivo">
+  <mat-stepper linear #stepper>
 
     <!-- PASO 1: Información Personal -->
-    <mat-step label="Información básica">
+    <mat-step label="Información básica" [completed]="validarPaso(0)">
       <div class="step-content">
         <h3 class="step-title">Información Personal</h3>
-        
+
         <form [formGroup]="registroForm">
           <!-- Nombre Completo -->
           <mat-form-field appearance="outline">
             <mat-label>Nombre Completo</mat-label>
-            <input matInput formControlName="nombre_completo">
+            <input matInput formControlName="nombre_completo" />
             <mat-error *ngIf="f['nombre_completo'].invalid">
-              Nombre requerido (mínimo 3 caracteres)
+              <span *ngIf="f['nombre_completo'].hasError('required')">
+                Nombre requerido
+              </span>
+              <span *ngIf="f['nombre_completo'].hasError('minlength')">
+                Mínimo 3 caracteres
+              </span>
             </mat-error>
           </mat-form-field>
 
           <!-- Email -->
           <mat-form-field appearance="outline">
             <mat-label>Correo Electrónico</mat-label>
-            <input matInput type="email" formControlName="email">
+            <input matInput type="email" formControlName="email" />
             <mat-error *ngIf="f['email'].invalid">
-              Email inválido
+              <span *ngIf="f['email'].hasError('required')">
+                Email requerido
+              </span>
+              <span *ngIf="f['email'].hasError('email')">
+                Email inválido
+              </span>
             </mat-error>
           </mat-form-field>
 
@@ -33,34 +43,39 @@
           <div class="form-row">
             <mat-form-field appearance="outline">
               <mat-label>Contraseña</mat-label>
-              <input 
-                matInput 
-                [type]="mostrarPassword ? 'text' : 'password'" 
+              <input
+                matInput
+                [type]="mostrarPassword ? 'text' : 'password'"
                 formControlName="password"
-              >
-              <button 
-                mat-icon-button 
-                matSuffix 
+              />
+              <button
+                mat-icon-button
+                matSuffix
                 type="button"
                 (click)="mostrarPassword = !mostrarPassword"
               >
                 <mat-icon>{{ mostrarPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
               </button>
               <mat-error *ngIf="f['password'].invalid">
-                Mínimo 6 caracteres
+                <span *ngIf="f['password'].hasError('required')">
+                  Contraseña requerida
+                </span>
+                <span *ngIf="f['password'].hasError('minlength')">
+                  Mínimo 6 caracteres
+                </span>
               </mat-error>
             </mat-form-field>
 
             <mat-form-field appearance="outline">
               <mat-label>Confirmar Contraseña</mat-label>
-              <input 
-                matInput 
-                [type]="mostrarConfirmarPassword ? 'text' : 'password'" 
+              <input
+                matInput
+                [type]="mostrarConfirmarPassword ? 'text' : 'password'"
                 formControlName="confirmar_password"
-              >
-              <button 
-                mat-icon-button 
-                matSuffix 
+              />
+              <button
+                mat-icon-button
+                matSuffix
                 type="button"
                 (click)="mostrarConfirmarPassword = !mostrarConfirmarPassword"
               >
@@ -69,31 +84,28 @@
               <mat-error *ngIf="registroForm.hasError('passwordMismatch')">
                 Las contraseñas no coinciden
               </mat-error>
+              <mat-error *ngIf="f['confirmar_password'].hasError('required')">
+                Confirma tu contraseña
+              </mat-error>
             </mat-form-field>
           </div>
 
           <!-- Teléfono y Dirección en dos columnas -->
           <div class="form-row">
             <mat-form-field appearance="outline">
-              <mat-label>Teléfono *</mat-label>
-              <input matInput formControlName="telefono">
-              <mat-error *ngIf="f['telefono'].invalid">
-                Teléfono requerido
-              </mat-error>
+              <mat-label>Teléfono</mat-label>
+              <input matInput formControlName="telefono" />
             </mat-form-field>
 
             <mat-form-field appearance="outline">
-              <mat-label>Dirección *</mat-label>
-              <input matInput formControlName="direccion">
-              <mat-error *ngIf="f['direccion'].invalid">
-                Dirección requerida
-              </mat-error>
+              <mat-label>Dirección</mat-label>
+              <input matInput formControlName="direccion" />
             </mat-form-field>
           </div>
 
           <div class="step-actions">
-            <div></div> <!-- Spacer -->
-            <button mat-raised-button color="primary" (click)="siguientePaso()">
+            <div></div>
+            <button mat-raised-button color="primary" type="button" (click)="siguientePaso()">
               Siguiente
               <mat-icon>arrow_forward</mat-icon>
             </button>
@@ -103,85 +115,95 @@
         <!-- Enlace de inicio de sesión -->
         <div class="login-link">
           <span class="login-link-text">¿Ya tienes cuenta?</span>
-<button 
-  mat-button
-  color="primary"
-  type="button"
-  (click)="irLogin()"
->
-  Iniciar sesión
-</button>
-
-
+          <button mat-button color="primary" type="button" (click)="irLogin()">
+            Iniciar sesión
+          </button>
         </div>
       </div>
     </mat-step>
 
-    <!-- PASO 2: Información Demográfica -->
-    <mat-step label="Información demográfica">
-      <div class="step-content">
-        <h3 class="step-title">Información Demográfica</h3>
-        <p class="step-description">Esta información nos ayuda a priorizar y entender el impacto social post-pandemia.</p>
+<!-- PASO 2: Información Demográfica -->
+<mat-step label="Información demográfica" [completed]="validarPaso(1)">
+  <div class="step-content">
+    <h3 class="step-title">Información Demográfica</h3>
+    <p class="step-description">
+      Esta información nos ayuda a priorizar y entender el impacto social post-pandemia.
+    </p>
 
-        <form [formGroup]="registroForm">
-          <!-- Fecha de Nacimiento -->
-          <mat-form-field appearance="outline">
-            <mat-label>Fecha de Nacimiento</mat-label>
-            <input matInput type="date" formControlName="fecha_nacimiento">
-          </mat-form-field>
+    <form [formGroup]="registroForm">
+      <!-- Fecha de Nacimiento -->
+      <mat-form-field appearance="outline">
+        <mat-label>Fecha de Nacimiento</mat-label>
+        <input matInput type="date" formControlName="fecha_nacimiento" />
+        <mat-error *ngIf="f['fecha_nacimiento'].invalid">
+          Fecha de nacimiento requerida
+        </mat-error>
+      </mat-form-field>
 
-          <!-- Tipo de zona -->
-          <div class="radio-section">
-            <div class="radio-section-title">¿En qué tipo de zona resides?</div>
-            <mat-radio-group formControlName="tipo_zona" class="radio-group">
-              <mat-radio-button value="urbana">Zona urbana (ciudad)</mat-radio-button>
-              <mat-radio-button value="periurbana">Zona periurbana</mat-radio-button>
-              <mat-radio-button value="rural">Zona rural</mat-radio-button>
-              <mat-radio-button value="dificil_acceso">Comunidad de difícil acceso</mat-radio-button>
-            </mat-radio-group>
-          </div>
-
-          <!-- Situación económica -->
-          <div class="radio-section">
-            <div class="radio-section-title">Situación económica</div>
-            <mat-radio-group formControlName="situacion_economica" class="radio-group">
-              <mat-radio-button value="limitados">Ingresos limitados</mat-radio-button>
-              <mat-radio-button value="moderados">Ingresos moderados</mat-radio-button>
-              <mat-radio-button value="estables">Ingresos estables</mat-radio-button>
-              <mat-radio-button value="no_responder">Prefiero no responder</mat-radio-button>
-            </mat-radio-group>
-          </div>
-
-          <!-- Acceso a salud -->
-          <div class="radio-section">
-            <div class="radio-section-title">Acceso a salud</div>
-            <mat-radio-group formControlName="acceso_salud" class="radio-group">
-              <mat-radio-button value="muy_dificil">Muy difícil</mat-radio-button>
-              <mat-radio-button value="dificil">Difícil</mat-radio-button>
-              <mat-radio-button value="moderado">Acceso moderado</mat-radio-button>
-              <mat-radio-button value="facil">Fácil acceso</mat-radio-button>
-            </mat-radio-group>
-          </div>
-
-          <div class="step-actions">
-            <button mat-button (click)="pasoAnterior()">
-              <mat-icon>arrow_back</mat-icon>
-              Anterior
-            </button>
-            <button mat-raised-button color="primary" (click)="siguientePaso()">
-              Siguiente
-              <mat-icon>arrow_forward</mat-icon>
-            </button>
-          </div>
-        </form>
+      <!-- Tipo de zona -->
+      <div class="radio-section">
+        <div class="radio-section-title">¿En qué tipo de zona resides?</div>
+        <mat-radio-group formControlName="tipo_zona" class="radio-group">
+          <mat-radio-button value="urbana">Zona urbana (ciudad)</mat-radio-button>
+          <mat-radio-button value="periurbana">Zona periurbana</mat-radio-button>
+          <mat-radio-button value="rural">Zona rural</mat-radio-button>
+          <mat-radio-button value="comunidad_dificil">Comunidad de difícil acceso</mat-radio-button>
+        </mat-radio-group>
+        <mat-error *ngIf="f['tipo_zona'].invalid && f['tipo_zona'].touched">
+          Selecciona un tipo de zona
+        </mat-error>
       </div>
-    </mat-step>
+
+      <!-- Situación económica -->
+      <div class="radio-section">
+        <div class="radio-section-title">Situación económica</div>
+        <mat-radio-group formControlName="situacion_economica" class="radio-group">
+          <mat-radio-button value="ingresos_limites">Ingresos limitados</mat-radio-button>
+          <mat-radio-button value="ingresos_moderados">Ingresos moderados</mat-radio-button>
+          <mat-radio-button value="ingresos_estables">Ingresos estables</mat-radio-button>
+          <mat-radio-button value="prefiero_no_responder">Prefiero no responder</mat-radio-button>
+        </mat-radio-group>
+        <mat-error *ngIf="f['situacion_economica'].invalid && f['situacion_economica'].touched">
+          Selecciona tu situación económica
+        </mat-error>
+      </div>
+
+      <!-- Acceso a salud -->
+      <div class="radio-section">
+        <div class="radio-section-title">Acceso a salud</div>
+        <mat-radio-group formControlName="acceso_salud" class="radio-group">
+          <mat-radio-button value="muy_dificil">Muy difícil</mat-radio-button>
+          <mat-radio-button value="dificil">Difícil</mat-radio-button>
+          <mat-radio-button value="acceso_moderado">Acceso moderado</mat-radio-button>
+          <mat-radio-button value="facil_acceso">Fácil acceso</mat-radio-button>
+          <mat-radio-button value="atencion_privada">Atención privada</mat-radio-button>
+        </mat-radio-group>
+        <mat-error *ngIf="f['acceso_salud'].invalid && f['acceso_salud'].touched">
+          Selecciona tu acceso a salud
+        </mat-error>
+      </div>
+
+      <div class="step-actions">
+        <button mat-button type="button" (click)="pasoAnterior()">
+          <mat-icon>arrow_back</mat-icon>
+          Anterior
+        </button>
+        <button mat-raised-button color="primary" type="button" (click)="siguientePaso()">
+          Siguiente
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+      </div>
+    </form>
+  </div>
+</mat-step>
 
     <!-- PASO 3: Experiencias COVID -->
-    <mat-step label="Experiencias COVID">
+    <mat-step label="Experiencias COVID" [completed]="validarPaso(2)">
       <div class="step-content">
         <h3 class="step-title">Experiencias durante la pandemia COVID-19</h3>
-        <p class="step-description">Durante la pandemia (2020–2021), ¿tuviste alguna de estas experiencias?</p>
+        <p class="step-description">
+          Durante la pandemia (2020–2021), ¿tuviste alguna de estas experiencias?
+        </p>
 
         <form [formGroup]="registroForm">
           <div formGroupName="experiencias_covid" class="checkbox-group">
@@ -202,6 +224,15 @@
             </mat-checkbox>
           </div>
 
+          <!-- Error si no se marca ninguna opción -->
+          <mat-error
+            *ngIf="experienciasCovid.touched && !validarPaso(2)"
+            class="covid-error"
+          >
+            <mat-icon>error</mat-icon>
+            Selecciona al menos una opción relacionada con COVID-19.
+          </mat-error>
+
           <!-- Nota informativa -->
           <div class="info-note">
             <mat-icon>info</mat-icon>
@@ -210,23 +241,7 @@
             </span>
           </div>
 
-          <!-- Evaluación Preliminar de Vulnerabilidad -->
-          <div class="vulnerability-card">
-            <div class="vulnerability-header">
-              <mat-icon>health_and_safety</mat-icon>
-              <span class="vulnerability-title">Evaluación Preliminar de Vulnerabilidad</span>
-            </div>
-            
-            <div class="vulnerability-badges">
-              <span class="badge badge-nivel">Nivel: BAJA</span>
-              <span class="badge badge-prioridad">Prioridad: BAJA</span>
-            </div>
-            
-            <div class="vulnerability-factores">
-              Factores de riesgo identificados: 0
-            </div>
-          </div>
-
+        
           <!-- Nota final -->
           <div class="final-note">
             <mat-icon>info</mat-icon>
@@ -236,14 +251,15 @@
           </div>
 
           <div class="step-actions">
-            <button mat-button (click)="pasoAnterior()">
+            <button mat-button type="button" (click)="pasoAnterior()">
               <mat-icon>arrow_back</mat-icon>
               Anterior
             </button>
-            <button 
-              mat-raised-button 
-              color="accent" 
-              (click)="enviar()" 
+            <button
+              mat-raised-button
+              color="accent"
+              type="button"
+              (click)="enviar()"
               [disabled]="cargando"
             >
               <mat-icon *ngIf="!cargando">check_circle</mat-icon>

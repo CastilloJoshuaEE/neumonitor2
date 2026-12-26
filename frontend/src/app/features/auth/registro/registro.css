@@ -302,6 +302,38 @@ body.dark-theme .login-link {
   border-top-color: #333;
 }
 
+/* Error de COVID (paso 3) */
+.covid-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #d32f2f;
+  font-size: 0.9rem;
+  margin-top: 8px;
+  padding: 8px 12px;
+  background-color: #ffebee;
+  border-left: 4px solid #d32f2f;
+  border-radius: 4px;
+}
+
+.covid-error mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+/* Error en radio groups (paso 2) */
+mat-error {
+  color: #d32f2f;
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+/* Asegurar que los errores se vean en radio groups */
+.radio-section mat-error {
+  display: block;
+  margin-top: 4px;
+}
 /* Responsive */
 @media (max-width: 768px) {
   .registro-card {
