@@ -14,7 +14,6 @@ import { environment } from '../../../environments/environment';
 export class Auth {
 private apiUrl = environment.apiUrl;
   private frontendUrl = environment.frontendUrl;
-  private secret = environment.nextAuthSecret;
   private usuarioSubject= new BehaviorSubject<Usuario| null>(null);
   private cargandoSubject= new BehaviorSubject<boolean>(true);
   usuario$=this.usuarioSubject.asObservable();

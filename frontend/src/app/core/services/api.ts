@@ -12,7 +12,6 @@ import { RespuestaAnalisisPublico } from '../../shared/models/tipos';
 export class Api {
 private apiUrl = environment.apiUrl;
   private frontendUrl = environment.frontendUrl;
-  private secret = environment.nextAuthSecret;
   constructor(private http: HttpClient) {}
 
   private getHeaders(): HttpHeaders {
