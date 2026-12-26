@@ -2,63 +2,16 @@
 
 Equipo NeumoScanners - Samsung Innovation Campus
 
+
 ## Integrantes del equipo y roles
 
----
-
-  Nombre                                                       Rol
-
----
-
-  **John Villacís Ramón**                                      Specialist en
-                                                               dataset &
-                                                               preprocesamiento.
-                                                               Encargado de
-                                                               recopilar, depurar
-                                                               y estandarizar el
-                                                               dataset de
-                                                               radiografías,
-                                                               además de generar
-                                                               imágenes
-                                                               aumentadas.
-
-  **Joshua Vallejo Luna**                                      Machine Learning
-                                                               Engineer. Entrena,
-                                                               evalúa y optimiza
-                                                               el modelo CNN
-                                                               encargado de la
-                                                               detección de
-                                                               neumonía. Supervisa
-                                                               métricas e
-                                                               hiperparámetros.
-
-  **Juan Larrea Martínez**                                     Backend & API
-                                                               Developer.
-                                                               Implementa la API
-                                                               de predicción
-                                                               (Flask/FastAPI),
-                                                               manejo de imágenes
-                                                               y comunicación
-                                                               entre modelo y
-                                                               frontend.
-
-  **Joshúa Castillo Merejildo**                                Frontend Developer.
-                                                               Diseña e implementa
-                                                               la interfaz web, la
-                                                               experiencia del
-                                                               usuario y la
-                                                               visualización de
-                                                               resultados.
-
-**Brithany Suárez Palacios**                                 Documentation &
-                                                               Communication
-                                                               Analyst.
-                                                               Responsable de la
-                                                               documentación
-                                                               técnica, redacción
-                                                               y presentación del
-                                                               proyecto.
-------------------------------------------------------------------------
+| Nombre                               | Rol                                      | Responsabilidades                                                                                                          |
+| ------------------------------------ | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| **John Villacís Ramón**      | Specialist en dataset & preprocesamiento | Encargado de recopilar, depurar y estandarizar el dataset de radiografías, además de generar imágenes aumentadas.       |
+| **Joshua Vallejo Luna**        | Machine Learning Engineer                | Entrena, evalúa y optimiza el modelo CNN encargado de la detección de neumonía. Supervisa métricas e hiperparámetros. |
+| **Joshúa Castillo Merejildo** | Backend & API Developer                  | Implementa la API de predicción (Flask/FastAPI), manejo de imágenes y comunicación entre modelo y frontend.             |
+| **Juan Larrea Martínez**      | Frontend Developer                       | Diseña e implementa la interfaz web, la experiencia del usuario y la visualización de resultados.                        |
+| **Brithany Suárez Palacios**  | Documentation & Communication Analyst    | Responsable de la documentación técnica, redacción y presentación del proyecto.                                        |
 
 ## Nombre del sistema
 
